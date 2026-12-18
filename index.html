@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Health — Integrated Healthcare &amp; Patient Portal</title>
+  <meta name="description" content="Meridian Health System: Find board-certified physicians, book clinic or telehealth visits, check care options, and manage your health in the Patient Portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 1. Top Clinical Utility Bar -->
+  <div class="utility-bar" role="region" aria-label="Urgent care and hotline information">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>24/7 Nurse Triage Line: <strong>1800-102-0199</strong></span>
+        <span class="utility-divider" aria-hidden="true">|</span>
+        <span class="utility-status">Urgent Care Wait: <strong>~14 mins</strong></span>
+      </div>
+      <div class="utility-bar__right">
+        <button type="button" class="utility-link" data-open-triage>Symptom Care Guide</button>
+        <span class="utility-divider" aria-hidden="true">|</span>
+        <a href="#locations" class="utility-link" data-view-target="public">Find Emergency Care</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#top" class="brand" data-view-target="public">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="currentColor" />
+            <path d="M14 7V21M7 14H21" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Meridian</span>
+          <span class="brand__sub">Health System</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#services" class="nav-link" data-view-target="public">Services</a>
+        <a href="#doctors" class="nav-link" data-view-target="public">Find a Doctor</a>
+        <a href="#care-navigator" class="nav-link" data-view-target="public">Care Navigator</a>
+        <a href="#locations" class="nav-link" data-view-target="public">Locations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn--ghost portal-toggle-btn" id="portalToggleBtn" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Patient Portal</span>
+          <span class="badge-count" id="portalApptBadge">2</span>
+        </button>
+        <button type="button" class="btn btn--primary" data-open-booking>
+          Book Appointment
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer__inner">
+        <a href="#services" class="mobile-nav-link" data-view-target="public">Clinical Services</a>
+        <a href="#doctors" class="mobile-nav-link" data-view-target="public">Find a Doctor</a>
+        <a href="#care-navigator" class="mobile-nav-link" data-view-target="public">Care Navigator</a>
+        <a href="#locations" class="mobile-nav-link" data-view-target="public">Locations &amp; Hours</a>
+        <div class="mobile-drawer__actions">
+          <button type="button" class="btn btn--outline btn--full" id="mobilePortalBtn">Open Patient Portal</button>
+          <button type="button" class="btn btn--primary btn--full" data-open-booking>Book Appointment</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. PUBLIC HEALTHCARE WEBSITE VIEW ==================== -->
+  <main id="publicView">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <!-- Ambient drifting background glow orbs -->
+      <div class="hero__orbs" aria-hidden="true">
+        <span class="hero-orb hero-orb--teal"></span>
+        <span class="hero-orb hero-orb--sky"></span>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow hero-animate hero-animate--1">
+            <span class="eyebrow__pill">Accredited Integrated Care Network</span>
+            <span class="eyebrow__note">Same-day telehealth &amp; in-clinic visits</span>
+          </div>
+
+          <h1 class="hero__title hero-animate hero-animate--2">
+            Precision medicine.<br />
+            <span class="text-gradient">Human-centered care.</span>
+          </h1>
+
+          <p class="hero__subtitle hero-animate hero-animate--3">
+            Connect with 180+ board-certified specialists, schedule in-person or video consultations in minutes, and track lab results, prescriptions, and vitals from one unified portal.
+          </p>
+
+          <!-- Interactive Quick Search -->
+          <form class="hero-search hero-animate hero-animate--4" id="heroSearchForm" role="search" aria-label="Search doctors and specialties">
+            <div class="hero-search__field">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                id="heroSearchInput"
+                placeholder="Search doctor, specialty, or condition (e.g., Cardiology, Pediatrics)..."
+                aria-label="Search doctor, specialty, or condition"
+              />
+            </div>
+            <button type="submit" class="btn btn--primary">Find Care</button>
+          </form>
+
+          <div class="hero__quick-tags hero-animate hero-animate--4" aria-label="Popular specialties">
+            <span>Popular:</span>
+            <button type="button" class="tag-chip" data-quick-specialty="Primary Care">Primary Care</button>
+            <button type="button" class="tag-chip" data-quick-specialty="Cardiology">Cardiology</button>
+            <button type="button" class="tag-chip" data-quick-specialty="Pediatrics">Pediatrics</button>
+            <button type="button" class="tag-chip" data-quick-specialty="Dermatology">Dermatology</button>
+          </div>
+
+          <!-- Animated Count-Up Stats -->
+          <div class="hero__stats hero-animate hero-animate--5">
+            <div class="stat-item">
+              <span class="stat-item__num" data-count-to="180" data-count-suffix="+">180+</span>
+              <span class="stat-item__label">Specialists</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num" data-count-to="4.9" data-count-decimals="1" data-count-suffix="/5">4.9/5</span>
+              <span class="stat-item__label">Patient Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num">24/7</span>
+              <span class="stat-item__label">Virtual Triage</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num" data-count-to="6">6</span>
+              <span class="stat-item__label">Regional Clinics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Live Clinical Showcase Card -->
+        <div class="hero__visual hero-animate hero-animate--3" aria-label="Meridian Care live overview">
+          <div class="clinical-showcase">
+            <div class="showcase-card showcase-card--main">
+              <div class="showcase-card__header">
+                <div>
+                  <span class="badge badge--teal">Telehealth Available Now</span>
+                  <h3>Next Available Consultation</h3>
+                </div>
+                <div class="live-clock" id="liveAvailabilityTag">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Today
+                </div>
+              </div>
+
+              <!-- Animated SVG ECG Heartbeat Monitor -->
+              <div class="ecg-monitor" aria-hidden="true">
+                <div class="ecg-monitor__label">
+                  <span>LIVE TELEMETRY</span>
+                  <strong>70 BPM &bull; SINUS</strong>
+                </div>
+                <svg class="ecg-svg" viewBox="0 0 320 52" fill="none" preserveAspectRatio="none">
+                  <path
+                    class="ecg-track"
+                    d="M0 28 H55 L68 28 L75 18 L83 36 L91 8 L99 44 L107 24 L115 28 H195 L208 28 L215 18 L223 36 L231 8 L239 44 L247 24 L255 28 H320"
+                  />
+                  <path
+                    class="ecg-wave"
+                    d="M0 28 H55 L68 28 L75 18 L83 36 L91 8 L99 44 L107 24 L115 28 H195 L208 28 L215 18 L223 36 L231 8 L239 44 L247 24 L255 28 H320"
+                  />
+                </svg>
+              </div>
+
+              <div class="doctor-mini">
+                <div class="avatar avatar--teal" aria-hidden="true">AA</div>
+                <div class="doctor-mini__info">
+                  <strong>Dr. Aaryan, MD</strong>
+                  <span>Internal &amp; Preventive Medicine</span>
+                </div>
+                <span class="slot-pill">10:30 AM</span>
+              </div>
+
+              <div class="showcase-metrics">
+                <div class="mini-metric">
+                  <span class="mini-metric__label">Avg. Wait Time</span>
+                  <strong class="mini-metric__val">8 mins</strong>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__label">Lab Turnaround</span>
+                  <strong class="mini-metric__val">&lt; 24 hrs</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn--primary btn--full" data-open-booking="doc-3">
+                Book Instant Visit
+              </button>
+            </div>
+
+            <div class="showcase-card showcase-card--status">
+              <div class="float-icon float-icon--heart" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <div>
+                <span class="float-label">Synced Vitals</span>
+                <strong class="float-value">118/76 mmHg</strong>
+              </div>
+            </div>
+
+            <div class="showcase-card showcase-card--status">
+              <div class="float-icon float-icon--shield" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <span class="float-label">HIPAA-Aligned Portal</span>
+                <strong class="float-value">Records &amp; Rx Ready</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Services & Specialties -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Departments &amp; Specialties</span>
+            <h2 class="section-title">Comprehensive care under one connected system</h2>
+          </div>
+          <p class="section-desc">
+            Every department shares one unified electronic health record so your primary doctor, specialists, and lab teams stay aligned.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Rendered dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Find a Doctor Directory -->
+    <section class="section section--tinted" id="doctors">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Medical Staff Directory</span>
+            <h2 class="section-title">Find a specialist near you or online</h2>
+          </div>
+          <p class="section-desc">
+            Filter by clinical specialty, visit format, or real-time appointment availability.
+          </p>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="filter-bar reveal" role="region" aria-label="Doctor filters">
+          <div class="filter-bar__search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="doctorSearchInput" placeholder="Filter by doctor name, keyword, or language..." aria-label="Filter doctors" />
+          </div>
+
+          <div class="filter-bar__controls">
+            <select id="specialtyFilter" class="select-input" aria-label="Filter by specialty">
+              <option value="all">All Specialties</option>
+            </select>
+
+            <select id="availabilityFilter" class="select-input" aria-label="Filter by availability">
+              <option value="all">Any Availability</option>
+              <option value="Today">Available Today</option>
+              <option value="This Week">This Week</option>
+              <option value="Telehealth">Telehealth Ready</option>
+            </select>
+
+            <button type="button" class="btn btn--ghost btn--sm" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="results-meta" id="doctorResultsMeta"></div>
+
+        <div class="doctors-grid" id="doctorsGrid">
+          <!-- Rendered dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Care Navigator / Symptom Triage Helper -->
+    <section class="section" id="care-navigator">
+      <div class="container">
+        <div class="navigator-panel reveal">
+          <div class="navigator-panel__intro">
+            <span class="section-tag">Interactive Care Navigator</span>
+            <h2 class="section-title">Not sure which level of care you need?</h2>
+            <p class="section-desc">
+              Select a symptom category below to view recommended care pathways, typical wait times, and direct booking options.
+            </p>
+            <div class="disclaimer-box">
+              <strong>Medical Notice:</strong> If you are experiencing severe chest pain, difficulty breathing, sudden weakness, or heavy bleeding, call <strong>112</strong> (or <strong>108</strong> for ambulance) or go to the nearest Emergency Department immediately.
+            </div>
+          </div>
+
+          <div class="navigator-panel__interactive">
+            <div class="symptom-tabs" id="symptomTabs" role="tablist" aria-label="Symptom categories">
+              <!-- Populated by JS -->
+            </div>
+            <div class="symptom-result" id="symptomResult" role="tabpanel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations & Accepted Insurance -->
+    <section class="section section--tinted" id="locations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Hospitals, Clinics &amp; Urgent Care</span>
+            <h2 class="section-title">Regional campuses &amp; live wait times</h2>
+          </div>
+          <div class="location-filter-pills" id="locationTypePills">
+            <button type="button" class="pill-btn is-active" data-loc-type="all">All Facilities</button>
+            <button type="button" class="pill-btn" data-loc-type="Hospital">Hospital</button>
+            <button type="button" class="pill-btn" data-loc-type="Urgent Care">Urgent Care</button>
+            <button type="button" class="pill-btn" data-loc-type="Specialty Clinic">Specialty Clinic</button>
+          </div>
+        </div>
+
+        <div class="locations-grid" id="locationsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Insurance Strip -->
+        <div class="insurance-banner reveal">
+          <div>
+            <h3>Accepted Insurance &amp; Transparent Pricing</h3>
+            <p>We partner with major national and regional plans and offer upfront self-pay estimates.</p>
+          </div>
+          <div class="insurance-logos" aria-label="Accepted insurance plans">
+            <span class="ins-badge">BlueCross BlueShield</span>
+            <span class="ins-badge">Aetna</span>
+            <span class="ins-badge">UnitedHealthcare</span>
+            <span class="ins-badge">Cigna</span>
+            <span class="ins-badge">Medicare</span>
+            <span class="ins-badge">Kaiser</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. PATIENT PORTAL VIEW ==================== -->
+  <section class="portal-view" id="portalView" hidden aria-label="Patient Portal">
+    <div class="container">
+      <!-- Portal Top Bar -->
+      <div class="portal-header">
+        <div class="portal-patient-id">
+          <div class="avatar avatar--lg avatar--sky" id="portalPatientAvatar" aria-hidden="true">ML</div>
+          <div>
+            <div class="portal-patient-id__row">
+              <h1 id="portalPatientGreeting">Welcome back, Maya Lin</h1>
+              <span class="badge badge--teal" id="portalPatientMrn">MRN #MH-409281</span>
+            </div>
+            <p class="portal-meta" id="portalPatientMeta">DOB: 14 May 1992 &bull; Primary Care: Dr. Aaryan, MD &bull; Blood Type: O+</p>
+            <p class="portal-meta portal-meta--sub" id="portalPatientExtraMeta"></p>
+          </div>
+        </div>
+        <div class="portal-header__actions">
+          <button type="button" class="btn btn--outline" id="backToPublicBtn">
+            &larr; Public Website
+          </button>
+          <button type="button" class="btn btn--outline" id="openPatientModalBtn">
+            Edit / Add Patient Info
+          </button>
+          <button type="button" class="btn btn--primary" data-open-booking>
+            + Schedule New Visit
+          </button>
+        </div>
+      </div>
+
+      <!-- Portal Sub-Navigation -->
+      <div class="portal-tabs" role="tablist" aria-label="Patient portal sections">
+        <button type="button" class="portal-tab is-active" role="tab" aria-selected="true" data-portal-tab="overview">Overview &amp; Vitals</button>
+        <button type="button" class="portal-tab" role="tab" aria-selected="false" data-portal-tab="appointments">Appointments</button>
+        <button type="button" class="portal-tab" role="tab" aria-selected="false" data-portal-tab="labs">Lab Results</button>
+        <button type="button" class="portal-tab" role="tab" aria-selected="false" data-portal-tab="prescriptions">Prescriptions</button>
+        <button type="button" class="portal-tab" role="tab" aria-selected="false" data-portal-tab="messages">Care Messages</button>
+      </div>
+
+      <!-- Portal Tab: Overview & Vitals -->
+      <div class="portal-panel is-active" id="portalTabOverview">
+        <div class="vitals-header">
+          <h2>Recent Health Vitals</h2>
+          <button type="button" class="btn btn--outline btn--sm" id="openVitalsModalBtn">+ Log New Reading</button>
+        </div>
+        <div class="vitals-grid" id="vitalsGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="portal-overview-grid">
+          <div class="portal-card">
+            <div class="portal-card__head">
+              <h3>Upcoming Appointments</h3>
+              <button type="button" class="text-link" data-jump-portal="appointments">Manage all &rarr;</button>
+            </div>
+            <div id="portalOverviewAppts"></div>
+          </div>
+
+          <div class="portal-card">
+            <div class="portal-card__head">
+              <h3>Active Care Reminders</h3>
+              <span class="badge badge--sky">Preventive</span>
+            </div>
+            <ul class="reminder-list">
+              <li class="reminder-item">
+                <span class="reminder-dot reminder-dot--teal"></span>
+                <div>
+                  <strong>Annual Flu &amp; Wellness Screening</strong>
+                  <p>Recommended this month — eligible for walk-in or clinic visit.</p>
+                </div>
+              </li>
+              <li class="reminder-item">
+                <span class="reminder-dot reminder-dot--amber"></span>
+                <div>
+                  <strong>Follow-up Lipid Panel Review</strong>
+                  <p>Dr. Aaryan added a clinical note to your latest lab report.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portal Tab: Appointments -->
+      <div class="portal-panel" id="portalTabAppointments" hidden>
+        <div class="vitals-header">
+          <h2>Your Scheduled &amp; Past Visits</h2>
+          <button type="button" class="btn btn--primary btn--sm" data-open-booking>+ Book Visit</button>
+        </div>
+        <div id="portalAppointmentsList" class="portal-stack"></div>
+      </div>
+
+      <!-- Portal Tab: Lab Results -->
+      <div class="portal-panel" id="portalTabLabs" hidden>
+        <div class="vitals-header">
+          <h2>Diagnostic &amp; Laboratory Reports</h2>
+          <span class="portal-meta">Results verified by Meridian Central Diagnostics</span>
+        </div>
+        <div id="portalLabsList" class="portal-stack"></div>
+      </div>
+
+      <!-- Portal Tab: Prescriptions -->
+      <div class="portal-panel" id="portalTabPrescriptions" hidden>
+        <div class="vitals-header">
+          <h2>Active Medications &amp; Refills</h2>
+          <span class="portal-meta">Preferred Pharmacy: Meridian Campus Pharmacy #02</span>
+        </div>
+        <div id="portalPrescriptionsList" class="portal-stack"></div>
+      </div>
+
+      <!-- Portal Tab: Care Messages -->
+      <div class="portal-panel" id="portalTabMessages" hidden>
+        <div class="portal-card messages-shell">
+          <div class="messages-shell__head">
+            <div>
+              <h2>Care Team Messaging</h2>
+              <p class="portal-meta" id="portalCareSubtitle">Direct non-urgent communication with Dr. Aaryan &amp; Care Nursing Team</p>
+            </div>
+            <span class="badge badge--teal">Typical reply &lt; 4 hrs</span>
+          </div>
+          <div class="messages-thread" id="messagesThread"></div>
+          <form class="message-compose" id="messageComposeForm">
+            <input type="text" id="messageInput" placeholder="Write a message to your care team..." aria-label="Message to care team" required />
+            <button type="submit" class="btn btn--primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand--light" data-view-target="public">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="currentColor" />
+              <path d="M14 7V21M7 14H21" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Meridian</span>
+            <span class="brand__sub">Health System</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Connected clinical care across primary medicine, specialty clinics, diagnostics, and 24/7 digital health.
+        </p>
+      </div>
+
+      <div>
+        <h4>Patient Care</h4>
+        <ul class="footer-links">
+          <li><a href="#services" data-view-target="public">Clinical Specialties</a></li>
+          <li><a href="#doctors" data-view-target="public">Find a Physician</a></li>
+          <li><button type="button" class="footer-btn-link" data-open-booking>Book an Appointment</button></li>
+          <li><button type="button" class="footer-btn-link" id="footerPortalLink">Patient Portal</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support &amp; Triage</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-btn-link" data-open-triage>Symptom Care Guide</button></li>
+          <li><a href="#locations" data-view-target="public">Urgent Care Wait Times</a></li>
+          <li><span>24/7 Nurse Line: 1800-102-0199</span></li>
+          <li><span>Billing &amp; Insurance Desk</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Health Updates</h4>
+        <p class="footer-news-text">Monthly preventive health tips and clinic updates.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email address for health updates" required />
+          <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Meridian Health System. 1st-Semester Front-End Project Prototype — not for actual medical diagnosis.</p>
+      <button type="button" class="footer-btn-link" id="resetDemoDataBtn">Reset Demo Data</button>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. BOOKING MODAL ==================== -->
+  <div class="modal-backdrop" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag">Appointment Scheduler</span>
+          <h2 id="bookingModalTitle">Book a Visit</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close booking dialog">&times;</button>
+      </div>
+
+      <div class="stepper" id="bookingStepper" aria-label="Booking progress">
+        <div class="stepper__step is-active" data-step-indicator="1"><span>1</span> Visit &amp; Doctor</div>
+        <div class="stepper__step" data-step-indicator="2"><span>2</span> Date &amp; Time</div>
+        <div class="stepper__step" data-step-indicator="3"><span>3</span> Patient Details</div>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <!-- Step 1 -->
+        <div class="booking-step" data-step="1">
+          <div class="form-group">
+            <label>Visit Format</label>
+            <div class="visit-type-grid">
+              <label class="choice-card">
+                <input type="radio" name="visitType" value="In-Person Clinic" checked />
+                <span class="choice-card__body">
+                  <strong>In-Person Clinic</strong>
+                  <small>Visit a regional Meridian campus</small>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="visitType" value="Video Telehealth" />
+                <span class="choice-card__body">
+                  <strong>Video Telehealth</strong>
+                  <small>HD consultation from home</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingSpecialty">Specialty</label>
+              <select id="bookingSpecialty" class="input-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="bookingDoctor">Physician</label>
+              <select id="bookingDoctor" class="input-control" required></select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn--ghost" data-close-modal="bookingModal">Cancel</button>
+            <button type="button" class="btn btn--primary" id="bookingNext1">Continue to Date &amp; Time &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="booking-step" data-step="2" hidden>
+          <div class="form-group">
+            <label>Select Date</label>
+            <div class="date-strip" id="bookingDateStrip"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Available Time Slot</label>
+            <div class="time-slots-grid" id="bookingTimeSlots"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn--outline" id="bookingBack2">&larr; Back</button>
+            <button type="button" class="btn btn--primary" id="bookingNext2">Continue to Details &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="booking-step" data-step="3" hidden>
+          <div class="booking-summary-box" id="bookingSummaryBox"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientName">Patient Full Name</label>
+              <input type="text" id="patientName" class="input-control" placeholder="Enter patient full name" required />
+            </div>
+            <div class="form-group">
+              <label for="patientPhone">Mobile Phone</label>
+              <input type="tel" id="patientPhone" class="input-control" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="visitReason">Reason for Visit / Symptoms (Optional)</label>
+            <textarea id="visitReason" class="input-control" rows="3" placeholder="Briefly describe symptoms, annual checkup, or follow-up questions..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn--outline" id="bookingBack3">&larr; Back</button>
+            <button type="submit" class="btn btn--primary">Confirm Appointment</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 7. DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag" id="detailModalTag">Clinical Details</span>
+          <h2 id="detailModalTitle">Title</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Close detail dialog">&times;</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. LOG VITALS MODAL ==================== -->
+  <div class="modal-backdrop" id="vitalsModal" hidden role="dialog" aria-modal="true" aria-labelledby="vitalsModalTitle">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag">Patient Portal</span>
+          <h2 id="vitalsModalTitle">Log New Vitals Reading</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="vitalsModal" aria-label="Close vitals dialog">&times;</button>
+      </div>
+      <form id="vitalsForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vitalBp">Blood Pressure (mmHg)</label>
+            <input type="text" id="vitalBp" class="input-control" placeholder="118/76" required />
+          </div>
+          <div class="form-group">
+            <label for="vitalHr">Heart Rate (bpm)</label>
+            <input type="number" id="vitalHr" class="input-control" placeholder="72" min="35" max="200" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vitalSpo2">Blood Oxygen (SpO2 %)</label>
+            <input type="number" id="vitalSpo2" class="input-control" placeholder="98" min="70" max="100" required />
+          </div>
+          <div class="form-group">
+            <label for="vitalTemp">Temperature (&deg;F)</label>
+            <input type="number" id="vitalTemp" class="input-control" step="0.1" placeholder="98.6" min="94" max="106" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--ghost" data-close-modal="vitalsModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Reading</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 9. PATIENT INFO MODAL ==================== -->
+  <div class="modal-backdrop" id="patientModal" hidden role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag">Patient Profile</span>
+          <h2 id="patientModalTitle">Patient Information</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="patientModal" aria-label="Close patient info dialog">&times;</button>
+      </div>
+      <form id="patientForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientInfoName">Full Name</label>
+            <input type="text" id="patientInfoName" class="input-control" placeholder="e.g., Alex Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="patientInfoDob">Date of Birth</label>
+            <input type="date" id="patientInfoDob" class="input-control" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientInfoPhone">Mobile Phone</label>
+            <input type="tel" id="patientInfoPhone" class="input-control" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label for="patientInfoEmail">Email Address (Optional)</label>
+            <input type="email" id="patientInfoEmail" class="input-control" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientInfoBlood">Blood Type</label>
+            <select id="patientInfoBlood" class="input-control">
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientInfoDoctor">Primary Care Physician</label>
+            <select id="patientInfoDoctor" class="input-control"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientInfoMrn">Medical Record # (MRN)</label>
+            <input type="text" id="patientInfoMrn" class="input-control" placeholder="Auto-generated if blank" />
+          </div>
+          <div class="form-group">
+            <label for="patientInfoAllergies">Allergies (Optional)</label>
+            <input type="text" id="patientInfoAllergies" class="input-control" placeholder="e.g., Penicillin, or None reported" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patientInfoEmergency">Emergency Contact (Optional)</label>
+          <input type="text" id="patientInfoEmergency" class="input-control" placeholder="e.g., Rohan Sharma — +91 98111 22334" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="patientResetRecords" />
+          <span>Start fresh as a new patient (clear existing demo appointments, labs, vitals &amp; messages)</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--ghost" data-close-modal="patientModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Patient Info</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
